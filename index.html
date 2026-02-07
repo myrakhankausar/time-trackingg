@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracking Dashboard</title>
+    <style>
+        :root {
+            --blue: hsl(246, 80%, 60%);
+            --work: hsl(15, 100%, 70%);
+            --play: hsl(195, 74%, 62%);
+            --study: hsl(348, 100%, 68%);
+            --exercise: hsl(145, 58%, 55%);
+            --social: hsl(264, 64%, 52%);
+            --self-care: hsl(43, 84%, 65%);
+            --dark-blue: hsl(235, 46%, 20%);
+            --very-dark-blue: hsl(226, 43%, 10%);
+            --desaturated-blue: hsl(235, 45%, 61%);
+            --pale-blue: hsl(236, 100%, 87%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--very-dark-blue);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            gap: 25px;
+            max-width: 1050px;
+            width: 100%;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* Сол жақтағы профиль блогы */
+        .user-card {
+            background-color: var(--dark-blue);
+            border-radius: 15px;
+            grid-row: span 2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-top {
+            background-color: var(--blue);
+            padding: 30px;
+            border-radius: 15px;
+            flex-grow: 1;
+        }
+
+        .user-img {
+            width: 70px;
+            border: 3px solid white;
+            border-radius: 50%;
+            margin-bottom: 35px;
+        }
+
+        .user-top p {
+            color: var(--pale-blue);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .user-top h1 {
+            font-weight: 300;
+            font-size: 2.4rem;
+            line-height: 1.2;
+        }
+
+        .user-nav {
+            padding: 25px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .user-nav span {
+            color: var(--desaturated-blue);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .user-nav span.active, .user-nav span:hover {
+            color: white;
+        }
+
+        /* Оң жақтағы карточкалар */
+        .card {
+            border-radius: 15px;
+            padding-top: 45px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-inner {
+            background-color: var(--dark-blue);
+            padding: 25px;
+            border-radius: 15px;
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            margin-top: -10px;
+            cursor: pointer;
+        }
+
+        .card-inner:hover {
+            background-color: #33397a;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-header .dots {
+            letter-spacing: 2px;
+            color: var(--pale-blue);
+        }
+
+        .hours-big {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        .hours-prev {
+            font-size: 0.85rem;
+            color: var(--pale-blue);
+        }
+
+        .work { background-color: var(--work); }
+        .play { background-color: var(--play); }
+        .study { background-color: var(--study); }
+        .exercise { background-color: var(--exercise); }
+        .social { background-color: var(--social); }
+        .self-care { background-color: var(--self-care); }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="user-card">
+            <div class="user-top">
+                <img src="images/image-jeremy.png" alt="Profile" class="user-img">
+                <p>Report for</p>
+                <h1>Jeremy Robson</h1>
+            </div>
+            <div class="user-nav">
+                <span class="dailybtn">Daily</span>
+                <span class="weeklybtn">Weekly</span>
+                <span class="monthlybtn">Monthly</span>
+            </div>
+        </div>
+
+        <div class="card work">
+            <div class="card-inner">
+                <div class="card-header">
+                    <span>Work</span>
+                    <span class="dots">...</span>
+                </div>
+                <div class="hours-group">
+                    <div class="hours-big">32hrs</div>
+                    <div class="hours-prev">Last Week - 36hrs</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card play">
+            <div class="card-inner">
+                <div class="card-header">
+                    <span>Play</span>
+                    <span class="dots">...</span>
+                </div>
+                <div class="hours-group">
+                    <div class="hours-big">10hrs</div>
+                    <div class="hours-prev">Last Week - 8hrs</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card study">
+            <div class="card-inner">
+                <div class="card-header">
+                    <span>Study</span>
+                    <span class="dots">...</span>
+                </div>
+                <div class="hours-group">
+                    <div class="hours-big">4hrs</div>
+                    <div class="hours-prev">Last Week - 7hrs</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card exercise">
+            <div class="card-inner">
+                <div class="card-header">
+                    <span>Exercise</span>
+                    <span class="dots">...</span>
+                </div>
+                <div class="hours-group">
+                    <div class="hours-big">4hrs</div>
+                    <div class="hours-prev">Last Week - 5hrs</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card social">
+            <div class="card-inner">
+                <div class="card-header">
+                    <span>Social</span>
+                    <span class="dots">...</span>
+                </div>
+                <div class="hours-group">
+                    <div class="hours-big">5hrs</div>
+                    <div class="hours-prev">Last Week - 10hrs</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card self-care">
+            <div class="card-inner">
+                <div class="card-header">
+                    <span>Self Care</span>
+                    <span class="dots">...</span>
+                </div>
+                <div class="hours-group">
+                    <div class="hours-big">2hrs</div>
+                    <div class="hours-prev">Last Week - 2hrs</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      const btn = document.querySelector(".dailybtn");
+      const btn2 = document.querySelector(".weeklybtn");
+      const btn3 = document.querySelector(".monthlybtn");
+      const container = document.querySelector(".container");
+      const URL = "./data.json";
+
+      async function add1() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        let cards = document.querySelectorAll(".card")
+        for (let i = 0; i < data.length; i++) {
+        let card = cards[i]
+          card.innerHTML = ` 
+            <div class="card-inner">
+                <div class="card-header">
+                    <span>${data[i].title}</span>
+                    <span class="dots">...</span>
+                </div>
+                <div class="hours-group">
+                    <div class="hours-big">${data[i].timeframes.daily.current}hrs</div>
+                    <div class="hours-prev">Last Week - ${data[i].timeframes.daily.previous} hrs</div>
+                </div>
+            </div>
+       `;
+        }
+      }
+
+      btn.addEventListener("click", add1);
+
+      async function add2() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        let cards = document.querySelectorAll(".card")
+        for (let i = 0; i < data.length; i++) {
+        let card = cards[i]
+          card.innerHTML = ` 
+            <div class="card-inner">
+                <div class="card-header">
+                    <span>${data[i].title}</span>
+                    <span class="dots">...</span>
+                </div>
+                <div class="hours-group">
+                    <div class="hours-big">${data[i].timeframes.weekly.current}hrs</div>
+                    <div class="hours-prev">Last Week - ${data[i].timeframes.weekly.previous}hrs</div>
+                </div>
+            </div>
+       `;
+        }
+      }
+
+      btn2.addEventListener("click", add2);
+
+      async function add3() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        let cards = document.querySelectorAll(".card")
+        for (let i = 0; i < data.length; i++) {
+        let card = cards[i]
+          card.innerHTML = ` 
+            <div class="card-inner">
+                <div class="card-header">
+                    <span>${data[i].title}</span>
+                    <span class="dots">...</span>
+                </div>
+                <div class="hours-group">
+                    <div class="hours-big">${data[i].timeframes.monthly.current}hrs</div>
+                    <div class="hours-prev">Last Week - ${data[i].timeframes.monthly.previous}hrs</div>
+                </div>
+            </div>
+       `;
+        }
+      }
+
+      btn3.addEventListener("click", add3);
+    </script>
+</body>
+</html>
